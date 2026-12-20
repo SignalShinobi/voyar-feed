@@ -12,10 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
+        with:
+          python-version: '3.12'
       - run: pip install pillow
       - uses: actions/cache@v4
-        with: { path: .cache, key: photos-${{ github.run_id }}, restore-keys: photos- }
+        with:
+          path: .cache
+          key: photos-${{ github.run_id }}
+          restore-keys: photos-
       - run: python scripts/scrape.py
       - run: python scripts/build.py https://signalshinobi.github.io/voyar-feed
       - name: Commit
