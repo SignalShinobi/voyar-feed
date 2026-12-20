@@ -156,7 +156,7 @@ def card(it,src,out,bg,layout='banks_left'):
         for i,l in enumerate(lines): d.text((40,y0+i*46),l,font=nf,fill=INK)
     if price>=BANKS_MIN_PRICE:
         if layout=='banks_left': banks_row(im,40,S-130)
-        elif layout=='name_leftbanks': banks_row(im,40,y0-100)
+        elif layout=='name_leftbanks': banks_row(im,40,S-40-3*46-96)
         else:
             r=30; gap=12; tot=4*2*r+3*gap; x0=cx-tot//2
             for i,n in enumerate(['abank','pumb','mono','otp']):
