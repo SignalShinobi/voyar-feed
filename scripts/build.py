@@ -10,7 +10,7 @@ items=json.load(open(os.path.join(ROOT,'data','products.json'))); rows=[]
 for it in items:
     slug=hashlib.md5(it['url'].encode()).hexdigest()[:12]; raw=os.path.join(CACHE,slug)
     if not os.path.exists(raw): subprocess.run(['curl','-s','-m','30','-L','-o',raw,it['img']])
-    try: render.card(it,raw,f'{OUT}/img/{slug}.jpg','O')
+    try: render.card(it,raw,f'{OUT}/img/{slug}.jpg','O','name_leftbanks')
     except Exception as e: print('skip',it['url'],e); continue
     price=it['old'] or it['price']
     sale=f"\n   <g:sale_price>{it['price']}.00 UAH</g:sale_price>" if it.get('old') else ''

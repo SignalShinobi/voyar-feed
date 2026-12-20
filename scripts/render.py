@@ -105,9 +105,22 @@ def winter(w,h,c1,c2,warm,seed):
     im.alpha_composite(sp); return im
 def shield_icon(size,gold=True):
     s=Image.open(os.path.join(A,"shield.png")).convert('RGBA'); return s.resize((size,int(size*s.height/s.width)),Image.LANCZOS)
-def card(it,src,out,bg):
+def wrap(d,t,font,maxw,maxl):
+    words=t.split(); lines=[]; cur=''
+    for w in words:
+        n=(cur+' '+w).strip()
+        if d.textlength(n,font=font)<=maxw: cur=n
+        else: lines.append(cur); cur=w
+    lines.append(cur); lines=[l for l in lines if l]
+    if len(lines)>maxl: lines=lines[:maxl]; lines[-1]=lines[-1].rstrip(',.;:-—|')+'…'
+    return lines
+def clean_name(n):
+    import re
+    n=re.sub(r'\s*[|\\]\s*',' ',n); return re.sub(r'\s+',' ',n).strip()
+def card(it,src,out,bg,layout='banks_left'):
     im=Image.new('RGBA',(S,S),W)
-    p=photo(src,(PX-70,S-230)); im.paste(p,(35+(PX-70-p.width)//2,40+(S-230-p.height)//2))
+    ph=S-230 if layout=='banks_left' else (S-300 if layout=='name_panelbanks' else S-380)
+    p=photo(src,(PX-70,ph)); im.paste(p,(35+(PX-70-p.width)//2,30+(ph-p.height)//2))
     W2=S-PX; cx=PX+W2//2
     panel=winter(W2,S,(28,52,96),(12,24,52),(255,190,90),7) if bg=='N' else winter(W2,S,(70,82,36),(24,30,12),(255,200,110),11)
     im.paste(panel,(PX,0)); d=ImageDraw.Draw(im)
@@ -136,5 +149,19 @@ def card(it,src,out,bg):
         st=st.rotate(12,resample=Image.BICUBIC)
         sh=Image.new('RGBA',im.size); ImageDraw.Draw(sh).ellipse([S-150,y-110,S-10,y+30],fill=(0,0,0,90)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
         im.alpha_composite(st,(S-162,y-128))
-    if price>=BANKS_MIN_PRICE: banks_row(im,40,S-130)
+    d=ImageDraw.Draw(im)
+    if layout!='banks_left':
+        nf=inter(36,'Inter-ExtraBold.otf'); lines=wrap(d,clean_name(it['name']),nf,PX-80,3)
+        y0=S-40-len(lines)*46
+        for i,l in enumerate(lines): d.text((40,y0+i*46),l,font=nf,fill=INK)
+    if price>=BANKS_MIN_PRICE:
+        if layout=='banks_left': banks_row(im,40,S-130)
+        elif layout=='name_leftbanks': banks_row(im,40,y0-100)
+        else:
+            r=30; gap=12; tot=4*2*r+3*gap; x0=cx-tot//2
+            for i,n in enumerate(['abank','pumb','mono','otp']):
+                xx=x0+i*(2*r+gap); im.alpha_composite(bank_icon(n,r),(xx,905))
+            d=ImageDraw.Draw(im)
+            d.text((cx,1000),'Оплата частинами',font=inter(27,'Inter-ExtraBold.otf'),fill=W,anchor='mm')
+            d.text((cx,1036),'до 6 платежів',font=inter(25,'Inter-SemiBold.otf'),fill=(235,225,190),anchor='mm')
     im.convert('RGB').save(out,quality=90)
