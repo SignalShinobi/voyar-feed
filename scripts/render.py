@@ -7,6 +7,7 @@ import os
 A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
 OSW=os.path.join(A,'Oswald.ttf'); IF=A+'/'
 BANKS_MIN_PRICE=int(os.environ.get('BANKS_MIN_PRICE','1000'))  # нижче цієї ціни наліпки банків не показуємо
+BANKS=os.environ.get('BANKS','abank,pumb,mono').split(',')  # наліпки банків (є ще otp)
 def osw(s,w='Bold'):
     f=ImageFont.truetype(OSW,s); f.set_variation_by_name(w); return f
 def inter(s,n='Inter-Bold.otf'): return ImageFont.truetype(IF+n,s)
@@ -63,11 +64,11 @@ def bank_icon(name,r):
     k={'pumb':.78,'mono':.62,'otp':.66}[name]; lg=ImageOps.contain(lg,(int(s*k),int(s*k)),Image.LANCZOS)
     c.alpha_composite(lg,((s-lg.width)//2,(s-lg.height)//2)); return c
 def banks_row(im,x,y,r=34,gap=12):
-    for i,n in enumerate(['abank','pumb','mono','otp']):
+    for i,n in enumerate(BANKS):
         cx=x+i*(2*r+gap)
         sh=Image.new('RGBA',im.size); ImageDraw.Draw(sh).ellipse([cx,y+5,cx+2*r,y+2*r+5],fill=(0,0,0,70))
         im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); im.alpha_composite(bank_icon(n,r),(cx,y))
-    d=ImageDraw.Draw(im); tx=x+4*(2*r+gap)+8
+    d=ImageDraw.Draw(im); tx=x+len(BANKS)*(2*r+gap)+8
     d.text((tx,y+r-20),'Оплата частинами',font=inter(27,'Inter-ExtraBold.otf'),fill=INK,anchor='lm')
     d.text((tx,y+r+20),'до 6 платежів',font=inter(26,'Inter-SemiBold.otf'),fill=(90,90,80),anchor='lm')
 
@@ -158,8 +159,8 @@ def card(it,src,out,bg,layout='banks_left'):
         if layout=='banks_left': banks_row(im,40,S-130)
         elif layout=='name_leftbanks': banks_row(im,40,S-40-3*46-96)
         else:
-            r=30; gap=12; tot=4*2*r+3*gap; x0=cx-tot//2
-            for i,n in enumerate(['abank','pumb','mono','otp']):
+            r=30; gap=12; tot=len(BANKS)*2*r+(len(BANKS)-1)*gap; x0=cx-tot//2
+            for i,n in enumerate(BANKS):
                 xx=x0+i*(2*r+gap); im.alpha_composite(bank_icon(n,r),(xx,905))
             d=ImageDraw.Draw(im)
             d.text((cx,1000),'Оплата частинами',font=inter(27,'Inter-ExtraBold.otf'),fill=W,anchor='mm')
