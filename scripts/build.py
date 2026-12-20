@@ -7,6 +7,9 @@ ROOT=os.path.join(os.path.dirname(__file__),'..'); OUT=os.path.join(ROOT,'docs')
 base=sys.argv[1].rstrip('/')
 os.makedirs(OUT+'/img',exist_ok=True); os.makedirs(CACHE,exist_ok=True)
 items=json.load(open(os.path.join(ROOT,'data','products.json'))); rows=[]
+keep={hashlib.md5(i['url'].encode()).hexdigest()[:12]+'.jpg' for i in items}
+for f in os.listdir(OUT+'/img'):
+    if f not in keep: os.remove(os.path.join(OUT,'img',f))
 for it in items:
     slug=hashlib.md5(it['url'].encode()).hexdigest()[:12]; raw=os.path.join(CACHE,slug)
     if not os.path.exists(raw): subprocess.run(['curl','-s','-m','30','-L','-o',raw,it['img']])
