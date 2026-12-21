@@ -1,17 +1,5 @@
 [
  {
-  "url": "https://voyar.com.ua/sholom-mich-2000-pe-nij-iiia-khaki-m/",
-  "name": "Шолом MICH 2000 PE NIJ IIIA | Хакі M",
-  "img": "https://voyar.com.ua/content/images/8/1800x1800l80mc0/84055201311853.jpg",
-  "desc": "Шолом MICH 2000 з покращеною системою кріплення Team Wendy забезпечує високий рівень захисту та комфорт для військових та правоохоронних органів. Цей шолом закриває вушну та скроневу частини голови, що робить його більш захищеним у порівнянні з шо...",
-  "price": 7500,
-  "old": 9500,
-  "sku": "KB-7053-M",
-  "brand": "VOYAR",
-  "cat": "Шоломи",
-  "instock": true
- },
- {
   "url": "https://voyar.com.ua/bronezakhyst-plytonoska-khaki-kiborg-gu-gen.2/",
   "name": "Бронезахист плитоноска Хакі Kiborg GU gen.2",
   "img": "https://voyar.com.ua/content/images/32/1080x1080l80mc0/79985823315906.jpg",
@@ -22,18 +10,6 @@
   "brand": "Kiborg",
   "cat": "Бронезахист",
   "instock": true
- },
- {
-  "url": "https://voyar.com.ua/uteplena-zymova-kurtka-br-sqg-5-z-eko-pukhom-multykam/",
-  "name": "Утеплена зимова куртка BR SQG 5 з еко-пухом мультикам",
-  "img": "https://voyar.com.ua/content/images/45/1800x1800l80mc0/14587617108401.jpg",
-  "desc": "Тактична зимова куртка BR SQG 5 — це рішення для військових, туристів, мисливців та тих, хто працює або пересувається в умовах сильного холоду, вітру чи підвищеної вологості. Куртка забезпечує високу теплоізоляцію, комфорт і захист завдяки п...",
-  "price": 4800,
-  "old": null,
-  "sku": "KB-7293-4-S",
-  "brand": "VOYAR",
-  "cat": "Тактичний одяг",
-  "instock": false
  },
  {
   "url": "https://voyar.com.ua/binokl-yukon-12x50-wa-shyrokokutnyi/",
@@ -72,16 +48,16 @@
   "instock": true
  },
  {
-  "url": "https://voyar.com.ua/shturmovyi-kompaktnyi-riukzak-koiot-24l/",
-  "name": "Штурмовий компактний рюкзак Койот 24л",
-  "img": "https://voyar.com.ua/content/images/5/1080x1080l80mc0/60967000974034.jpg",
-  "desc": "Рюкзак Compact Assault Pack призначений для перенесення спорядження, забезпечуючи його захист від пошкоджень. Цей зручний та легкий рюкзак оснащений кількома відділеннями як всередині, так і зовні, що дозволяє організувати зберігання різного облад...",
-  "price": 940,
+  "url": "https://voyar.com.ua/taktychnyi-kostium-tactical-flex-pro-fs-4wstretch-multykam-kurtka-ta-shtany/",
+  "name": "Тактичний костюм Tactical Flex Pro FS (4WStretch) Мультикам (куртка та штани)",
+  "img": "https://voyar.com.ua/content/images/22/1800x1800l80mc0/73966010497125.jpg",
+  "desc": "Свобода рухів без меж. Захист без компромісів. Костюм Tactical Flex Pro FS — це професійне екіпірування нового покоління, розроблене для тих, хто працює на межі можливостей. Завдяки поєднанню високотехнологічної тканини 4WStretch та ергоном...",
+  "price": 5500,
   "old": null,
-  "sku": "KB-3045",
+  "sku": "KB-1409-М-M",
   "brand": "VOYAR",
-  "cat": "Рюкзаки та сумки",
-  "instock": false
+  "cat": "Тактичний одяг",
+  "instock": true
  },
  {
   "url": "https://voyar.com.ua/zakhyst-popereku-z-balistychnym-zakhystom-2-klas-kiborg-multykam/",
