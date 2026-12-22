@@ -1,5 +1,17 @@
 [
  {
+  "url": "https://voyar.com.ua/sholom-mich-2000-pe-nij-iiia-khaki-m/",
+  "name": "Шолом MICH 2000 PE NIJ IIIA | Хакі M",
+  "img": "https://voyar.com.ua/content/images/8/1800x1800l80mc0/84055201311853.jpg",
+  "desc": "Шолом MICH 2000 з покращеною системою кріплення Team Wendy забезпечує високий рівень захисту та комфорт для військових та правоохоронних органів. Цей шолом закриває вушну та скроневу частини голови, що робить його більш захищеним у порівнянні з шо...",
+  "price": 7500,
+  "old": 9500,
+  "sku": "KB-7053-M",
+  "brand": "VOYAR",
+  "cat": "Шоломи",
+  "instock": true
+ },
+ {
   "url": "https://voyar.com.ua/bronezakhyst-plytonoska-khaki-kiborg-gu-gen.2/",
   "name": "Бронезахист плитоноска Хакі Kiborg GU gen.2",
   "img": "https://voyar.com.ua/content/images/32/1080x1080l80mc0/79985823315906.jpg",
@@ -12,16 +24,16 @@
   "instock": true
  },
  {
-  "url": "https://voyar.com.ua/binokl-yukon-12x50-wa-shyrokokutnyi/",
-  "name": "Бінокль YUKON 12x50 WA (ширококутний)",
-  "img": "https://voyar.com.ua/content/images/39/500x500l80mc0/59013727379787.png",
-  "desc": "Висока об'ємність зображення В основу конструкції біноклів Юкон покладено класичну оптичну схему на базі призм Порро (Porro). Перевагою такої схеми є невелика довжина бінокля. Широка база (велика відстань між оптичними осями правого та лівого ...",
-  "price": 4020,
+  "url": "https://voyar.com.ua/uteplena-zymova-kurtka-br-sqg-5-z-eko-pukhom-multykam/",
+  "name": "Утеплена зимова куртка BR SQG 5 з еко-пухом мультикам",
+  "img": "https://voyar.com.ua/content/images/45/1800x1800l80mc0/14587617108401.jpg",
+  "desc": "Тактична зимова куртка BR SQG 5 — це рішення для військових, туристів, мисливців та тих, хто працює або пересувається в умовах сильного холоду, вітру чи підвищеної вологості. Куртка забезпечує високу теплоізоляцію, комфорт і захист завдяки п...",
+  "price": 4800,
   "old": null,
-  "sku": "KB-00567",
-  "brand": "Yukon",
-  "cat": "Оптика та спостереження",
-  "instock": true
+  "sku": "KB-7293-4-S",
+  "brand": "VOYAR",
+  "cat": "Тактичний одяг",
+  "instock": false
  },
  {
   "url": "https://voyar.com.ua/kevlarovyi-balistychnyi-sholom-fast-gen-iii-kevlar-olive-z-kriplenniam-nvg-ta-reikamy/",
@@ -46,6 +58,18 @@
   "brand": "Camotec",
   "cat": "Рюкзаки та сумки",
   "instock": true
+ },
+ {
+  "url": "https://voyar.com.ua/shturmovyi-kompaktnyi-riukzak-koiot-24l/",
+  "name": "Штурмовий компактний рюкзак Койот 24л",
+  "img": "https://voyar.com.ua/content/images/5/1080x1080l80mc0/60967000974034.jpg",
+  "desc": "Рюкзак Compact Assault Pack призначений для перенесення спорядження, забезпечуючи його захист від пошкоджень. Цей зручний та легкий рюкзак оснащений кількома відділеннями як всередині, так і зовні, що дозволяє організувати зберігання різного облад...",
+  "price": 940,
+  "old": null,
+  "sku": "KB-3045",
+  "brand": "VOYAR",
+  "cat": "Рюкзаки та сумки",
+  "instock": false
  },
  {
   "url": "https://voyar.com.ua/taktychnyi-kostium-tactical-flex-pro-fs-4wstretch-multykam-kurtka-ta-shtany/",
