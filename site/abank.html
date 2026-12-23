@@ -6,8 +6,12 @@
 .vd-ab-tx{flex:1;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
 .vd-ab-tx b{font-size:15px;font-weight:800;line-height:1.1}.vd-ab-tx small{font-size:13px;color:#5A5F4E;line-height:1.1}
 .vd-ab--m .vd-ab-btn{height:52px;flex-direction:row}.vd-ab--m .vd-ab-tx{flex-direction:column;align-items:center;gap:6px}
-.vd-ab-b{background:#1FA34A!important}.vd-ab-b em{font:700 13px/1 Roboto,Arial;margin-right:4px}
-.vd-inst-c{flex-wrap:wrap;row-gap:4px}
+.vd-ab-b{background:#1FA34A!important}.vd-ab-b em{font:700 12px/1 Roboto,Arial;margin:0}
+.vd-inst-c{flex-wrap:wrap;gap:4px 5px!important}
+.vd-inst-c .vd-inst-l{font-size:11.5px;line-height:18px;white-space:nowrap;margin:0}.vd-inst-l b{font-weight:700;color:#1C1F17}
+.vd-inst-i{display:inline-flex;gap:2px}
+.vd-inst-i .vd-inst-b{width:17px;height:17px;min-width:0;padding:0!important;margin:0!important;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.vd-inst-i .vd-inst-b i{width:12px;height:12px;margin:0!important;background-size:contain;background-position:center;background-repeat:no-repeat}
 .vd-ab-ov{position:fixed;inset:0;z-index:99999;background:rgba(20,22,16,.7);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Roboto,Arial,sans-serif}
 .vd-ab-md{position:relative;background:#fff;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:22px;box-sizing:border-box;color:#1C1F17;font-size:14px;line-height:1.45}
 .vd-ab-x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font-size:28px;cursor:pointer;color:#1C1F17}
@@ -155,7 +159,13 @@ function manual(e){
 /* іконка в каталозі */
 function cards(){document.querySelectorAll('.vd-inst-c').forEach(function(c){
   if(q('.vd-ab-b',c))return;
-  var s=document.createElement('span');s.className='vd-inst-b vd-ab-b';s.innerHTML='<em>à</em>до '+MAX;c.appendChild(s)})}
+  var n=MAX,g=document.createElement('span');g.className='vd-inst-i';
+  c.querySelectorAll('.vd-inst-b').forEach(function(b){
+    n=Math.max(n,parseInt(b.textContent.replace(/\D/g,''),10)||0);
+    [].slice.call(b.childNodes).forEach(function(t){if(t.nodeType===3)t.remove()});g.appendChild(b)});
+  var s=document.createElement('span');s.className='vd-inst-b vd-ab-b';s.innerHTML='<em>à</em>';g.appendChild(s);
+  var l=q('.vd-inst-l',c);if(l)l.innerHTML='Частинами <b>до '+n+'</b>';
+  c.appendChild(g)})}
 /* іконка внизу сайту */
 function foot(){
   var m=q('footer .vpl6');if(!m||q('footer .vd-ab-f'))return;
