@@ -1,0 +1,62 @@
+<!-- VOYAR: щит «Зроблено в Україні». Працює за характеристикою «Країна виробника: Україна». -->
+<style id="vd-ua-css">
+.vd-ua{position:absolute;left:10px;bottom:4px;z-index:3;width:24px;height:28px;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+.catalog-card .vd-ua{left:8px;width:21px;height:24.5px}
+.vd-ua svg,.vd-ua-t svg{display:block;width:100%;height:100%}
+.catalogCard-view,.catalog-card__image{position:relative}
+.product-header__rating+.vd-ua-t{position:relative;top:4px}
+.vd-ua-t{display:inline-flex;align-items:center;gap:7px;margin-left:15px;font-size:12px;line-height:16px;font-weight:500;color:#1c2117;white-space:nowrap;vertical-align:top}
+.vd-ua-t i{flex:none;width:14px;height:16px}
+</style>
+<script id="vd-ua">(function(){
+var UA='Україна',LABEL='Зроблено в Україні',TTL=6*36e5,MAX=8;
+var SVG='<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0H24V17C24 23 18 26 12 28C6 26 0 23 0 17Z" fill="#fff"/><path d="M2 2H22V13.5H2Z" fill="#0057B7"/><path d="M2 13.5H22V17C22 21.5 17 24.5 12 26.5C7 24.5 2 21.5 2 17Z" fill="#FFD700"/></svg>';
+var CARD='.catalogCard,.catalog-card',PIC='.catalogCard-view,.catalog-card__image';
+function path(a){return a?a.pathname:''}
+function cardPath(c){return path(c.querySelector('a.catalogCard-image,a.catalog-card__image'))}
+function mark(c){var p=c.querySelector(PIC);if(!p||p.querySelector('.vd-ua'))return;
+var s=document.createElement('span');s.className='vd-ua';s.setAttribute('role','img');s.setAttribute('aria-label',LABEL);s.innerHTML=SVG;p.appendChild(s)}
+function product(){var done=document.querySelector('.vd-ua-t');if(done)return;
+var ok=[].some.call(document.querySelectorAll('.product-features tr,.product-features__row'),function(r){var t=r.textContent.replace(/\s+/g,' ').trim();return t.indexOf('Країна виробника')===0&&t.slice(16).trim()===UA});
+if(!ok)return;
+var at=document.querySelector('.product-header__rating');
+if(!at)[].forEach.call(document.querySelectorAll('.product__section--header *'),function(e){if(/^\s*Артикул:?\s*[^\s:]/.test(e.textContent)&&e.textContent.length<60)at=at&&!at.contains(e)?at:e});
+if(!at)return;
+var s=document.createElement('span');s.className='vd-ua-t';s.innerHTML='<i>'+SVG+'</i>'+LABEL;at.insertAdjacentElement('afterend',s)}
+/* Каталог: адреса фільтра «Країна виробника → Україна» береться з самої сторінки */
+function filterLink(){var out=null;
+[].some.call(document.querySelectorAll('a[href*="/filter/"][href*="kra"]'),function(a){
+if(!/[;\/]kra\w*na\w*=/i.test(a.getAttribute('href')))return false;
+var t=(a.querySelector('.filter-title,.filter-item__title')||a).textContent.replace(/[\d\s]+/g,' ').trim();
+if(t===UA){out=a;return true}});return out}
+/* Якщо покупець сам обрав лише Україну, щит отримують усі картки */
+function onlyUA(){return [].some.call(document.querySelectorAll('.filter-current-group,.filter-group__content'),function(g){
+var h=g.querySelector('.filter-current-heading');if(h&&h.textContent.indexOf('Країна виробника')<0)return false;
+var i=[].map.call(g.querySelectorAll('.filter-current-i,.is-active .filter-item__title'),function(e){return e.textContent.trim()});
+return i.length===1&&i[0]===UA})}
+function markAll(){[].forEach.call(document.querySelectorAll(CARD),mark)}
+function pageUrl(h,n){return n<2?h:h.replace(/\/filter\/([^\/?]*)\//,function(m,f){return '/filter/'+f.replace(/;?page=\w+/,'')+';page='+n+'/'})}
+function load(url){var k='vdua:'+url,c;try{c=JSON.parse(localStorage.getItem(k))}catch(e){}
+if(c&&Date.now()-c.t<TTL)return Promise.resolve(c.p);
+return fetch(url,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){
+if(x.indexOf('catalog')<0)throw 0;
+var d=new DOMParser().parseFromString(x,'text/html'),p=[].map.call(d.querySelectorAll(CARD),cardPath).filter(Boolean);
+try{localStorage.setItem(k,JSON.stringify({t:Date.now(),p:p}))}catch(e){}return p})}
+var known={},href=null,all=false,next=1,end=false,busy=false;
+function cur(){var m=location.pathname.match(/page=(\d+)/);return m?+m[1]:1}
+function paint(){var left=0;[].forEach.call(document.querySelectorAll(CARD),function(c){known[cardPath(c)]?mark(c):left++});return left}
+function catalog(){if(all)return markAll();if(busy)return;
+if(href===null){href='';if(/[;\/]kra\w*na\w*=/i.test(location.pathname)){
+if(onlyUA()){all=true;markAll()}return}
+var a=filterLink();if(!a)return;
+href=a.getAttribute('href')+location.search}
+if(!href)return;paint();
+var shown=Math.max(cur(),Math.ceil(document.querySelectorAll(CARD).length/20)+cur()-1);
+if(end||next>Math.min(shown,MAX))return;
+busy=true;load(pageUrl(href,next)).then(function(p){var fresh=0;p.forEach(function(x){if(!known[x]){known[x]=1;fresh++}});next++;if(!fresh||p.length<20)end=true;busy=false;catalog()},function(){busy=false;end=true})}
+function start(){product();catalog();
+var g=document.querySelector(CARD);g=g&&(g.closest('ul,.catalog-grid,.catalog__content')||g.parentNode);
+if(g&&(href||all)&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(catalog,200)}).observe(g.parentNode||g,{childList:true,subtree:true})}}
+function idle(){(window.requestIdleCallback||function(f){setTimeout(f,300)})(start,{timeout:2500})}
+document.readyState==='complete'?idle():window.addEventListener('load',idle);
+})();</script>
