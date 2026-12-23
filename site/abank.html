@@ -111,12 +111,18 @@ function order(n,btn){
 }
 /* оформлення: обрати А-Банк і записати кількість платежів у коментар */
 function saved(){try{var s=JSON.parse(sessionStorage.getItem(KEY));return s&&Date.now()-s.t<36e5?s:null}catch(e){return null}}
-var busy=0;
+var busy=0,NOTE=/А-Банк, плати частинами: \d+ платеж[а-яії]*\.?\n?/;
+function setNote(note){
+  var ta=q('textarea[name="Recipient[comment]"]');if(!ta)return;
+  var v=ta.value.replace(NOTE,'');if(note)v=note+(v?'\n'+v:'');
+  if(v===ta.value)return;
+  ta.value=v;ta.dispatchEvent(new Event('change',{bubbles:true}));
+}
 function checkout(){
   var s=saved(),sel=q('select[name="Payment[payment_type]"]'),radios=document.querySelectorAll('input[type="radio"][name="Payment[payment_type]"]');
-  if(!s||(!sel&&!radios.length)||Date.now()<busy)return;
-  var ta=q('textarea[name="Recipient[comment]"]'),note='А-Банк, плати частинами: '+s.n+' '+word(s.n)+'.';
-  if(ta&&ta.value.indexOf('А-Банк, плати частинами')<0){ta.value=note+(ta.value?'\n'+ta.value:'');ta.dispatchEvent(new Event('change',{bubbles:true}))}
+  if((!sel&&!radios.length)||Date.now()<busy)return;
+  if(!s){if(sel&&sel.selectedIndex>=0&&!PAY.test(sel.options[sel.selectedIndex].text))setNote('');return}
+  setNote('А-Банк, плати частинами: '+s.n+' '+word(s.n)+'.');
   if(sel){
     var op=Array.prototype.find.call(sel.options,function(o){return PAY.test(o.text)});
     if(!op||sel.value===op.value)return;
@@ -133,6 +139,8 @@ function checkout(){
 /* покупець сам змінив оплату: більше не втручаємось і прибираємо примітку */
 function manual(e){
   if(!saved()||!e.isTrusted||!e.target.closest)return;
+  /* звичайна покупка після А-Банку: не підставляємо розстрочку */
+  if(e.target.closest('.j-buy-button-add')){sessionStorage.removeItem(KEY);return}
   var hit=e.target.closest('.j-payment-type,[name="Payment[payment_type]"],.selectboxit-option');
   if(!hit)return;
   setTimeout(function(){
@@ -140,8 +148,7 @@ function manual(e){
     var txt=sel?sel.options[sel.selectedIndex].text:r?(r.closest('label')||q('label[for="'+r.id+'"]')||r.parentNode).textContent:'';
     if(!txt||PAY.test(txt))return;
     sessionStorage.removeItem(KEY);
-    var ta=q('textarea[name="Recipient[comment]"]');
-    if(ta)ta.value=ta.value.replace(/А-Банк, плати частинами: \d+ платеж\S+\n?/,'');
+    setNote('');
   },50);
 }
 ['click','change'].forEach(function(t){document.addEventListener(t,manual,true)});
