@@ -1,0 +1,161 @@
+<style id="vd-abank-css">
+.vd-ab{padding-top:10px}
+.vd-ab-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:6px;background:#1FA34A;color:#fff;font:700 19px/1 Roboto,Arial,sans-serif;padding-bottom:2px;box-sizing:border-box}
+.vd-ab-btn{display:flex;align-items:center;width:100%;height:50px;padding:6px 16px;box-sizing:border-box;background:#fff;border:2px solid #1F2418;border-radius:2px;color:#1F2418;font-family:Roboto,Arial,sans-serif;cursor:pointer}
+.vd-ab-btn:hover{background:#F6F5EF}
+.vd-ab-tx{flex:1;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.vd-ab-tx b{font-size:15px;font-weight:800;line-height:1.1}.vd-ab-tx small{font-size:13px;color:#5A5F4E;line-height:1.1}
+.vd-ab--m .vd-ab-btn{height:52px;flex-direction:row}.vd-ab--m .vd-ab-tx{flex-direction:column;align-items:center;gap:6px}
+.vd-ab-b{background:#1FA34A!important}.vd-ab-b em{font:700 13px/1 Roboto,Arial;margin-right:4px}
+.vd-inst-c{flex-wrap:wrap;row-gap:4px}
+.vd-ab-ov{position:fixed;inset:0;z-index:99999;background:rgba(20,22,16,.7);display:flex;align-items:center;justify-content:center;padding:12px;font-family:Roboto,Arial,sans-serif}
+.vd-ab-md{position:relative;background:#fff;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:22px;box-sizing:border-box;color:#1C1F17;font-size:14px;line-height:1.45}
+.vd-ab-x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font-size:28px;cursor:pointer;color:#1C1F17}
+.vd-ab-h{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:700;padding-right:40px;margin-bottom:14px}
+.vd-ab-p{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid #E4E2D8;margin-bottom:12px}.vd-ab-p img{width:60px;height:60px;object-fit:contain}
+.vd-ab-l{color:#5F6355;margin-bottom:6px}.vd-ab-o{display:flex;gap:8px}
+.vd-ab-o button{flex:1;height:42px;border:1px solid #C9C7BA;border-radius:2px;background:#fff;font:700 16px Roboto,Arial;cursor:pointer;color:#1C1F17}.vd-ab-o .on{background:#4A5320;border-color:#4A5320;color:#fff}
+.vd-ab-s{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:11px 12px;background:#F1FAF4}.vd-ab-s .big{font-size:17px}
+.vd-ab-md ol{margin:0 0 10px;padding-left:20px;list-style:decimal}.vd-ab-md li{margin:4px 0;list-style:decimal}
+.vd-ab-md p{margin:0 0 14px;font-size:12.5px;color:#5F6355}
+.vd-ab-go{width:100%;height:48px;border:0;border-radius:2px;background:#4A5320;color:#fff;font:700 15px Roboto,Arial;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.vd-ab-hid{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vd-ab-ics{display:flex;gap:6px}.vd-ab-mi{background:#1C1C1C;padding:0}.vd-ab-mi img{width:17px;height:17px}
+.vd-ab-k{display:flex;gap:8px;margin-bottom:14px}.vd-ab-k button{flex:1;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #C9C7BA;border-radius:2px;background:#fff;text-align:left;cursor:pointer;font-family:Roboto,Arial;color:#1C1F17}.vd-ab-k .on{border:2px solid #4A5320;padding:9px}
+.vd-ab-k b{display:block;font-size:15px}.vd-ab-k small{font-size:12px;color:#5F6355}
+.vd-ab-go:disabled{opacity:.6;cursor:default}.vd-ab-lock{overflow:hidden}
+.vd-ab-f{display:inline-flex!important;align-items:center;gap:6px;font-style:normal}.vd-ab-f b{font:700 14px Roboto,Arial,sans-serif;color:#1C1F17}
+.vd-ab-btn:focus-visible,.vd-ab-md button:focus-visible{outline:2px solid #C49A3A;outline-offset:2px}
+</style>
+<script id="vd-abank">(function(){
+/* Оплата частинами: одна кнопка, банк обирають у вікні. А-Банк оформлює менеджер вручну. */
+var MIN=300,MAX=6,KEY='vd-abank',PAY=/А-Банк/;
+var AB='<span class="vd-ab-ic" role="img" aria-label="А-Банк">à</span>';
+var MONO='<span class="vd-ab-ic vd-ab-mi" role="img" aria-label="monobank"><img src="/frontend/vendor/images/icons/monobank_installments_payment_white_icon.svg" alt=""></span>';
+function q(s,r){return (r||document).querySelector(s)}
+function fmt(n){n=Math.ceil(n*100-1e-6)/100;return n.toLocaleString('uk-UA',{minimumFractionDigits:n%1?2:0}).replace(/\u00a0/g,' ')}
+function word(n){return n<5?'платежі':'платежів'}
+function box(){return q('.product-card__order')||q('.product__section--order .product-order')}
+function buyBtn(){var b=box();return b&&q('.j-buy-button-add',b)}
+function monoBtn(){return q('.product__section--installments .installments-button,.product__block--installments .installments-button')}
+function total(){
+  var m=q('.product-price meta[itemprop="price"],.product-card__price-box meta[itemprop="price"]');
+  var c=box()&&q('.j-product-counter',box());
+  return (m?parseFloat(m.content)||0:0)*Math.max(1,c?parseInt(c.value,10)||1:1);
+}
+/* кнопка на сторінці товару */
+function button(){
+  var b=box(),old=q('.vd-ab'),sum=total(),sec=q('.product__section--installments,.product__block--installments');
+  var stock=b&&!q('[data-skin="waiting_list"]',b)&&q('.product-order__block--buy,.product-card__buy-button',b);
+  if(!stock||sum<MIN){if(old)old.remove();if(sec)sec.classList.remove('vd-ab-hid');return}
+  var mono=monoBtn();
+  var row=mono&&sec.classList.contains('vd-inst-moved')?sec:q('.product-order__row')||b;
+  if(!old||old.previousElementSibling!==row){
+    if(old)old.remove();
+    old=document.createElement('div');old.className='vd-ab'+(q('.product-card__order')?' vd-ab--m':'');
+    old.innerHTML='<button type="button" class="vd-ab-btn"><span class="vd-ab-tx"><b>Купити частинами</b><small></small></span><span class="vd-ab-ics"></span></button>';
+    old.firstChild.addEventListener('click',open);
+    row.parentNode.insertBefore(old,row.nextSibling);
+  }
+  if(mono)sec.classList.add('vd-ab-hid');
+  var t='від '+fmt(sum/MAX)+' грн × '+MAX,ic=(mono?MONO:'')+AB,s=q('small',old),i=q('.vd-ab-ics',old);
+  if(s.textContent!==t)s.textContent=t;
+  if(i.dataset.m!==String(!!mono)){i.innerHTML=ic;i.dataset.m=String(!!mono)}
+}
+/* вікно з вибором банку */
+function open(){
+  if(q('.vd-ab-ov'))return;
+  var sum=total(),n=MAX,mono=!!monoBtn(),h1=q('h1'),im=q('.gallery__img,.gallery__photo-img,.gallery img,[class*="gallery"] img'),opts='';
+  for(var i=2;i<=MAX;i++)opts+='<button type="button" data-n="'+i+'"'+(i===n?' class="on"':'')+'>'+i+'</button>';
+  var o=document.createElement('div');o.className='vd-ab-ov';
+  o.innerHTML='<div class="vd-ab-md" role="dialog" aria-modal="true" aria-label="Купити частинами"><button type="button" class="vd-ab-x" aria-label="Закрити">×</button>'+
+  '<div class="vd-ab-h">Купити частинами</div>'+
+  '<div class="vd-ab-p"><img alt=""><div><div class="vd-ab-n"></div><b>'+fmt(sum)+' грн</b></div></div>'+
+  '<div class="vd-ab-l">Оберіть банк</div><div class="vd-ab-k">'+(mono?'<button type="button" class="vd-ab-mono">'+MONO+'<span><b>monobank</b><small>до 6 платежів</small></span></button>':'')+
+  '<button type="button" class="on">'+AB+'<span><b>А\u2011Банк</b><small>до 6 платежів</small></span></button></div>'+
+  '<div class="vd-ab-l">Кількість платежів</div><div class="vd-ab-o">'+opts+'</div>'+
+  '<div class="vd-ab-s"><b class="big"></b><span>Комісія для вас: <b>0 грн</b></span></div>'+
+  '<ol><li>Оформіть замовлення на сайті. Платити зараз не потрібно.</li><li>Менеджер зателефонує, підтвердить наявність і надішле заявку в А\u2011Банк.</li><li>Підтвердьте її в застосунку ABank24, і ми відправимо товар. Перший платіж банк може списати в день підтвердження.</li></ol>'+
+  '<p>Потрібні картка А\u2011Банку з кредитним лімітом і доступний ліміт «Плати частинами». Телефон у замовленні має збігатися з номером в А\u2011Банку. Рішення про розстрочку ухвалює банк.</p>'+
+  '<button type="button" class="vd-ab-go">Оформити замовлення</button></div>';
+  q('.vd-ab-n',o).textContent=h1?h1.textContent.trim():'';
+  if(im)q('.vd-ab-p img',o).src=im.currentSrc||im.src;else q('.vd-ab-p img',o).remove();
+  function show(){q('.big',o).textContent=n+' '+word(n)+' по '+fmt(sum/n)+' грн'}
+  function close(){o.remove();document.removeEventListener('keydown',esc);document.documentElement.classList.remove('vd-ab-lock')}
+  function esc(e){if(e.key==='Escape')close()}
+  show();
+  o.addEventListener('click',function(e){
+    var t=e.target;
+    if(t===o||t.closest('.vd-ab-x')){close();return}
+    if(t.closest('.vd-ab-mono')){close();var m=monoBtn();if(m)m.click();return}
+    if(t.dataset.n){n=+t.dataset.n;o.querySelectorAll('.vd-ab-o button').forEach(function(b){b.classList.toggle('on',b===t)});show();return}
+    if(t.closest('.vd-ab-go'))order(n,t.closest('.vd-ab-go'));
+  });
+  document.addEventListener('keydown',esc);
+  document.documentElement.classList.add('vd-ab-lock');
+  document.body.appendChild(o);q('.vd-ab-x',o).focus();
+}
+/* товар у кошик штатною кнопкою, далі на оформлення */
+function order(n,btn){
+  if(btn.disabled)return;
+  btn.disabled=true;btn.textContent='Додаємо в кошик…';
+  try{sessionStorage.setItem(KEY,JSON.stringify({n:n,t:Date.now()}))}catch(e){}
+  var buy=buyBtn(),t0=Date.now();
+  if(buy)buy.click();
+  (function wait(){
+    var b=buyBtn(),added=!b||Array.prototype.some.call(document.querySelectorAll('a[href$="/checkout/"]'),function(a){return a.offsetWidth>0});
+    if(added){location.href='/checkout/';return}
+    if(Date.now()-t0>15000){btn.disabled=false;btn.textContent='Спробувати ще раз';return}
+    setTimeout(wait,250);
+  })();
+}
+/* оформлення: обрати А-Банк і записати кількість платежів у коментар */
+function saved(){try{var s=JSON.parse(sessionStorage.getItem(KEY));return s&&Date.now()-s.t<36e5?s:null}catch(e){return null}}
+var busy=0;
+function checkout(){
+  var s=saved(),sel=q('select[name="Payment[payment_type]"]'),radios=document.querySelectorAll('input[type="radio"][name="Payment[payment_type]"]');
+  if(!s||(!sel&&!radios.length)||Date.now()<busy)return;
+  var ta=q('textarea[name="Recipient[comment]"]'),note='А-Банк, плати частинами: '+s.n+' '+word(s.n)+'.';
+  if(ta&&ta.value.indexOf('А-Банк, плати частинами')<0){ta.value=note+(ta.value?'\n'+ta.value:'');ta.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(sel){
+    var op=Array.prototype.find.call(sel.options,function(o){return PAY.test(o.text)});
+    if(!op||sel.value===op.value)return;
+    busy=Date.now()+4000;sel.value=op.value;
+    var $=window.jQuery,w=$&&$(sel).data('selectBox-selectBoxIt');
+    if(w)w.refresh();
+    if($)$(sel).trigger('change');else sel.dispatchEvent(new Event('change',{bubbles:true}));
+  }else{
+    var r=Array.prototype.find.call(radios,function(x){var l=x.closest('label')||q('label[for="'+x.id+'"]')||x.parentNode;return PAY.test(l.textContent)});
+    if(!r||r.checked)return;
+    busy=Date.now()+4000;r.click();
+  }
+}
+/* покупець сам змінив оплату: більше не втручаємось і прибираємо примітку */
+function manual(e){
+  if(!saved()||!e.isTrusted||!e.target.closest)return;
+  var hit=e.target.closest('.j-payment-type,[name="Payment[payment_type]"],.selectboxit-option');
+  if(!hit)return;
+  setTimeout(function(){
+    var sel=q('select[name="Payment[payment_type]"]'),r=q('input[type="radio"][name="Payment[payment_type]"]:checked');
+    var txt=sel?sel.options[sel.selectedIndex].text:r?(r.closest('label')||q('label[for="'+r.id+'"]')||r.parentNode).textContent:'';
+    if(!txt||PAY.test(txt))return;
+    sessionStorage.removeItem(KEY);
+    var ta=q('textarea[name="Recipient[comment]"]');
+    if(ta)ta.value=ta.value.replace(/А-Банк, плати частинами: \d+ платеж\S+\n?/,'');
+  },50);
+}
+['click','change'].forEach(function(t){document.addEventListener(t,manual,true)});
+/* іконка в каталозі */
+function cards(){document.querySelectorAll('.vd-inst-c').forEach(function(c){
+  if(q('.vd-ab-b',c))return;
+  var s=document.createElement('span');s.className='vd-inst-b vd-ab-b';s.innerHTML='<em>à</em>до '+MAX;c.appendChild(s)})}
+/* іконка внизу сайту */
+function foot(){
+  var m=q('footer .vpl6');if(!m||q('footer .vd-ab-f'))return;
+  var i=document.createElement('i');i.className='vd-ab-f';i.innerHTML=AB+'<b>А\u2011Банк</b>';
+  var p=m.closest('i')||m;p.parentNode.insertBefore(i,p.nextSibling);
+}
+function go(){try{if(/\/checkout\//.test(location.pathname))checkout();else{button();cards()}foot()}catch(e){}}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+setTimeout(go,900);setInterval(go,1500);
+})();</script>
