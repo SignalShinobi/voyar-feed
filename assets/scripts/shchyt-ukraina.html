@@ -54,7 +54,7 @@ if(!href)return;paint();
 var shown=Math.max(cur(),Math.ceil(document.querySelectorAll(CARD).length/20)+cur()-1);
 if(end||next>Math.min(shown,MAX))return;
 busy=true;load(pageUrl(href,next)).then(function(p){var fresh=0;p.forEach(function(x){if(!known[x]){known[x]=1;fresh++}});next++;if(!fresh||p.length<20)end=true;busy=false;catalog()},function(){busy=false;end=true})}
-function start(){product();catalog();
+function start(){product();return;
 var g=document.querySelector(CARD);g=g&&(g.closest('ul,.catalog-grid,.catalog__content')||g.parentNode);
 if(g&&(href||all)&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(catalog,200)}).observe(g.parentNode||g,{childList:true,subtree:true})}}
 function idle(){(window.requestIdleCallback||function(f){setTimeout(f,300)})(start,{timeout:2500})}
