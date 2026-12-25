@@ -43,5 +43,9 @@ out=[]; seen=set()
 for r,u in zip(res,urls+cand):
     if not r or u in excl or u in seen: continue
     if u in urls or r['cat'].lower() in cats: out.append(r); seen.add(u)
-json.dump(out,open(os.path.join(ROOT,'data','products.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+P=os.path.join(ROOT,'data','products.json')
+prev=len(json.load(open(P,encoding='utf-8'))) if os.path.exists(P) else 0
+if prev and len(out)<prev*0.7:
+    sys.exit(f'Зібрано лише {len(out)} з {prev} товарів: схоже, сайт заблокував запити. Фід не змінюю.')
+json.dump(out,open(P,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print(len(out),'products')
