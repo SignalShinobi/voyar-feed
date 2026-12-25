@@ -45,6 +45,19 @@
    <g:product_type>Тактичний одяг</g:product_type>
   </item>
   <item>
+   <g:id>KB-00567</g:id>
+   <g:title>Бінокль YUKON 12x50 WA (ширококутний)</g:title>
+   <g:description>Висока об'ємність зображення В основу конструкції біноклів Юкон покладено класичну оптичну схему на базі призм Порро (Porro). Перевагою такої схеми є невелика довжина бінокля. Широка база (велика відстань між оптичними осями правого та лівого ...</g:description>
+   <g:link>https://voyar.com.ua/binokl-yukon-12x50-wa-shyrokokutnyi/</g:link>
+   <g:image_link>https://signalshinobi.github.io/voyar-feed/img/5dcff2873450.jpg</g:image_link>
+   <g:additional_image_link>https://voyar.com.ua/content/images/39/500x500l80mc0/59013727379787.png</g:additional_image_link>
+   <g:brand>Yukon</g:brand>
+   <g:condition>new</g:condition>
+   <g:availability>in stock</g:availability>
+   <g:price>4020.00 UAH</g:price>
+   <g:product_type>Оптика та спостереження</g:product_type>
+  </item>
+  <item>
    <g:id>KB-5050-M</g:id>
    <g:title>Кевларовий балістичний шолом FAST GEN III Kevlar Olive з кріпленням NVG та рейками</g:title>
    <g:description>Кевларовий балістичний шолом FAST GEN III — це сучасний елемент індивідуального захисту, розроблений для військових, сил спеціального призначення та користувачів тактичного спорядження. Модель поєднує легку вагу, високий рівень балістичного ...</g:description>
@@ -69,19 +82,6 @@
    <g:availability>in stock</g:availability>
    <g:price>2220.00 UAH</g:price>
    <g:product_type>Рюкзаки та сумки</g:product_type>
-  </item>
-  <item>
-   <g:id>KB-1409-М-M</g:id>
-   <g:title>Тактичний костюм Tactical Flex Pro FS (4WStretch) Мультикам (куртка та штани)</g:title>
-   <g:description>Свобода рухів без меж. Захист без компромісів. Костюм Tactical Flex Pro FS — це професійне екіпірування нового покоління, розроблене для тих, хто працює на межі можливостей. Завдяки поєднанню високотехнологічної тканини 4WStretch та ергоном...</g:description>
-   <g:link>https://voyar.com.ua/taktychnyi-kostium-tactical-flex-pro-fs-4wstretch-multykam-kurtka-ta-shtany/</g:link>
-   <g:image_link>https://signalshinobi.github.io/voyar-feed/img/e3c0216140ab.jpg</g:image_link>
-   <g:additional_image_link>https://voyar.com.ua/content/images/22/1800x1800l80mc0/73966010497125.jpg</g:additional_image_link>
-   <g:brand>VOYAR</g:brand>
-   <g:condition>new</g:condition>
-   <g:availability>in stock</g:availability>
-   <g:price>5500.00 UAH</g:price>
-   <g:product_type>Тактичний одяг</g:product_type>
   </item>
   <item>
    <g:id>KB-85000-2-К</g:id>

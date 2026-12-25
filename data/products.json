@@ -36,6 +36,18 @@
   "instock": false
  },
  {
+  "url": "https://voyar.com.ua/binokl-yukon-12x50-wa-shyrokokutnyi/",
+  "name": "Бінокль YUKON 12x50 WA (ширококутний)",
+  "img": "https://voyar.com.ua/content/images/39/500x500l80mc0/59013727379787.png",
+  "desc": "Висока об'ємність зображення В основу конструкції біноклів Юкон покладено класичну оптичну схему на базі призм Порро (Porro). Перевагою такої схеми є невелика довжина бінокля. Широка база (велика відстань між оптичними осями правого та лівого ...",
+  "price": 4020,
+  "old": null,
+  "sku": "KB-00567",
+  "brand": "Yukon",
+  "cat": "Оптика та спостереження",
+  "instock": true
+ },
+ {
   "url": "https://voyar.com.ua/kevlarovyi-balistychnyi-sholom-fast-gen-iii-kevlar-olive-z-kriplenniam-nvg-ta-reikamy/",
   "name": "Кевларовий балістичний шолом FAST GEN III Kevlar Olive з кріпленням NVG та рейками",
   "img": "https://voyar.com.ua/content/images/38/1800x1800l80mc0/61610930799590.jpg",
@@ -57,18 +69,6 @@
   "sku": "CM-8590",
   "brand": "Camotec",
   "cat": "Рюкзаки та сумки",
-  "instock": true
- },
- {
-  "url": "https://voyar.com.ua/taktychnyi-kostium-tactical-flex-pro-fs-4wstretch-multykam-kurtka-ta-shtany/",
-  "name": "Тактичний костюм Tactical Flex Pro FS (4WStretch) Мультикам (куртка та штани)",
-  "img": "https://voyar.com.ua/content/images/22/1800x1800l80mc0/73966010497125.jpg",
-  "desc": "Свобода рухів без меж. Захист без компромісів. Костюм Tactical Flex Pro FS — це професійне екіпірування нового покоління, розроблене для тих, хто працює на межі можливостей. Завдяки поєднанню високотехнологічної тканини 4WStretch та ергоном...",
-  "price": 5500,
-  "old": null,
-  "sku": "KB-1409-М-M",
-  "brand": "VOYAR",
-  "cat": "Тактичний одяг",
   "instock": true
  },
  {
