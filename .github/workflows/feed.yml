@@ -21,7 +21,7 @@ jobs:
           key: photos-${{ github.run_id }}
           restore-keys: photos-
       - run: python scripts/scrape.py
-      - run: python scripts/build.py https://feed-fb.voyar.com.ua
+      - run: python scripts/build.py https://feed.voyar.com.ua
       - name: Commit
         run: |
           git config user.name "voyar-feed bot"
