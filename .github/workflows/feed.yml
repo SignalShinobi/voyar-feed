@@ -1,7 +1,7 @@
 name: Оновити фід
 on:
   schedule:
-    - cron: '0 3 * * *'   # щодня о 06:00 за Києвом (зимовий час)
+    - cron: '30 4 * * *'   # щодня о 06:30 за Києвом: після нічної автогенерації експорту Хорошопу
   workflow_dispatch: {}   # ручний запуск: Actions → Оновити фід → Run workflow
 permissions:
   contents: write
@@ -9,22 +9,25 @@ concurrency: feed
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HOROSHOP_EXPORT_URL: ${{ secrets.HOROSHOP_EXPORT_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow
+      - run: pip install pillow openpyxl
       - uses: actions/cache@v4
         with:
           path: .cache
           key: photos-${{ github.run_id }}
           restore-keys: photos-
-      - run: python scripts/scrape.py
+      - run: python scripts/horoshop.py
       - run: python scripts/build.py https://feed.voyar.com.ua
       - name: Commit
         run: |
           git config user.name "voyar-feed bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A data docs
-          git diff --cached --quiet || (git commit -m "Оновлення фіду $(date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Оновлення фіду $(date +%F)" && git pull --rebase && git push)
