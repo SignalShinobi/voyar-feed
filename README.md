@@ -6,5 +6,8 @@
 - Банки: змінна `BANKS` (зараз abank,pumb,mono; можна додати otp).
 - Оновлення: щодня автоматично або вручну — Actions → «Оновити фід» → Run workflow.
 
-## Додатковий фід Google (одяг)
-`python scripts/google_apparel.py ЕКСПОРТ.xlsx` створює `docs/google/odiah.xml`: стать, вік, колір, розмір і групи варіантів для Google Merchant Center. Ціни й наявність дає вбудований фід Хорошопу. Фід Meta від цього скрипта не залежить.
+## Фід Google Merchant Center (одяг)
+- Фід: `https://signalshinobi.github.io/voyar-feed/google/odiah.xml`
+- Джерело: експорт Хорошопу «Excel (розширений)» з увімкненою автогенерацією. Посилання на нього зберігається в секреті репозиторію `HOROSHOP_EXPORT_URL`.
+- Входить лише одяг у наявності. Категорії та винятки: `CATEGORIES` і `EXCLUDE_NAME` у `scripts/google_apparel.py`.
+- Оновлення: щодня або вручну, Actions → «Оновити фід Google». Фід Meta від нього не залежить.
