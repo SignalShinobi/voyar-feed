@@ -7,14 +7,19 @@ ROOT=os.path.join(os.path.dirname(__file__),'..'); OUT=os.path.join(ROOT,'docs')
 base=sys.argv[1].rstrip('/')
 os.makedirs(OUT+'/img',exist_ok=True); os.makedirs(CACHE,exist_ok=True)
 items=json.load(open(os.path.join(ROOT,'data','products.json'))); rows=[]
+MAN=os.path.join(ROOT,'data','rendered.json'); man=json.load(open(MAN)) if os.path.exists(MAN) else {}
+VER=hashlib.md5(open(render.__file__,'rb').read()).hexdigest()[:8]
 keep={hashlib.md5(i['url'].encode()).hexdigest()[:12]+'.jpg' for i in items}
 for f in os.listdir(OUT+'/img'):
     if f not in keep: os.remove(os.path.join(OUT,'img',f))
 for it in items:
     slug=hashlib.md5(it['url'].encode()).hexdigest()[:12]; raw=os.path.join(CACHE,slug)
-    if not os.path.exists(raw): subprocess.run(['curl','-s','-m','30','-L','-o',raw,it['img']])
-    try: render.card(it,raw,f'{OUT}/img/{slug}.jpg','O','name_leftbanks')
-    except Exception as e: print('skip',it['url'],e); continue
+    key=hashlib.md5(json.dumps([VER,it['name'],it['price'],it.get('old'),it['cat'],it['img']],ensure_ascii=False).encode()).hexdigest()
+    dst=f'{OUT}/img/{slug}.jpg'
+    if man.get(slug)!=key or not os.path.exists(dst):
+        if not os.path.exists(raw): subprocess.run(['curl','-s','-m','30','-L','-o',raw,it['img']])
+        try: render.card(it,raw,dst,'O','name_leftbanks'); man[slug]=key
+        except Exception as e: print('skip',it['url'],e); continue
     price=it['old'] or it['price']
     sale=f"\n   <g:sale_price>{it['price']}.00 UAH</g:sale_price>" if it.get('old') else ''
     rows.append(f"""  <item>
@@ -31,4 +36,5 @@ for it in items:
    <g:product_type>{escape(it['cat'])}</g:product_type>
   </item>""")
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n <channel>\n  <title>VOYAR</title>\n  <link>https://voyar.com.ua/</link>\n  <description>Брендований фід VOYAR для Meta</description>\n'+'\n'.join(rows)+'\n </channel>\n</rss>\n'
+json.dump({k:v for k,v in man.items() if k+'.jpg' in keep},open(MAN,'w'),indent=0)
 open(f'{OUT}/feed-fb.xml','w').write(xml); open(f'{OUT}/.nojekyll','w').close(); print(len(rows),'items')
