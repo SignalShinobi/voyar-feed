@@ -1,0 +1,26 @@
+name: Оновити фід Google
+on:
+  schedule:
+    - cron: '30 4 * * *'   # щодня о 06:30 за Києвом (зимовий час), після фіду Meta
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: feed
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HOROSHOP_EXPORT_URL: ${{ secrets.HOROSHOP_EXPORT_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - run: python scripts/google_apparel.py
+      - name: Commit
+        run: |
+          git config user.name "voyar-feed bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/google
+          git diff --cached --quiet || (git commit -m "Оновлення фіду Google $(date +%F)" && git pull --rebase && git push)
