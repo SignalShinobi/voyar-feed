@@ -31,4 +31,4 @@ for it in items:
    <g:product_type>{escape(it['cat'])}</g:product_type>
   </item>""")
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n <channel>\n  <title>VOYAR</title>\n  <link>https://voyar.com.ua/</link>\n  <description>Брендований фід VOYAR для Meta</description>\n'+'\n'.join(rows)+'\n </channel>\n</rss>\n'
-open(f'{OUT}/feed.xml','w').write(xml); open(f'{OUT}/.nojekyll','w').close(); print(len(rows),'items')
+open(f'{OUT}/feed-fb.xml','w').write(xml); open(f'{OUT}/.nojekyll','w').close(); print(len(rows),'items')
