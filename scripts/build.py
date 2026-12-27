@@ -14,7 +14,7 @@ keep={slug_of(i)+'.jpg' for i in items}
 for f in os.listdir(OUT+'/img'):
     if f not in keep: os.remove(os.path.join(OUT,'img',f))
 def extra(it):
-    f=[('item_group_id',it.get('group')),('size',it.get('size')),('color',it.get('color'))]
+    f=[('item_group_id',it.get('group')),('size',it.get('size')),('color',it.get('color')),('custom_label_0',it.get('label'))]
     return ''.join(f'\n   <g:{k}>{escape(v)}</g:{k}>' for k,v in f if v)
 def job(a):
     it,slug,raw,dst=a
