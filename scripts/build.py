@@ -3,6 +3,7 @@
 import json,sys,os,subprocess,hashlib
 from xml.sax.saxutils import escape
 sys.path.insert(0,os.path.dirname(__file__)); import render
+from PIL import ImageFile; ImageFile.LOAD_TRUNCATED_IMAGES=True   # у частини фото на сайті бракує останніх байтів
 ROOT=os.path.join(os.path.dirname(__file__),'..'); OUT=os.path.join(ROOT,'docs'); CACHE=os.path.join(ROOT,'.cache')
 base=sys.argv[1].rstrip('/')
 os.makedirs(OUT+'/img',exist_ok=True); os.makedirs(CACHE,exist_ok=True)
