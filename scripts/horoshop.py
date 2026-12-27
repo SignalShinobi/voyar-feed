@@ -4,6 +4,7 @@
 import collections, datetime, email.utils, html, io, json, os, re, sys, urllib.request
 from xml.sax.saxutils import escape
 import openpyxl
+from groups import LABELS, group as test_group
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SECTION = 'Тактичний одяг'
@@ -90,7 +91,8 @@ def main():
     sections = [s.strip() for s in os.environ.get('FEED_SECTIONS', SECTION).split(',')]
     out = []
     for p in load(src):
-        if p['section'].partition('/')[0] not in sections or p['shown'].lower() not in ('1', 'так', 'да'):
+        top, label = p['section'].partition('/')[0], test_group(p['section'], p['name'], p['parent'] or p['sku'])
+        if not (top in sections or label) or p['shown'].lower() not in ('1', 'так', 'да'):
             continue
         if not (p['photo'] and p['link'] and float(p['price'] or 0) > 0) or EXCLUDE_NAME.search(p['name']):
             continue
@@ -100,7 +102,7 @@ def main():
         out.append(dict(url=p['link'], sku=p['sku'], group=group, size=p['size'], color=col,
                         name=name, desc=plain(p['desc'])[:3000], img=p['photo'], price=price,
                         old=old if old > price else None, brand=p['brand'] or 'VOYAR',
-                        cat=p['section'].partition('/')[0], instock=p['stock'].lower() in ('в наявності', 'в наличии'),
+                        cat=top if top in sections else LABELS[label], label=label, instock=p['stock'].lower() in ('в наявності', 'в наличии'),
                         card='|'.join([group, col, str(price), str(old)])))
     if len(out) < MIN_ITEMS:
         sys.exit(f'Лише {len(out)} варіантів: схоже, експорт зламаний. Фід не змінюю.')

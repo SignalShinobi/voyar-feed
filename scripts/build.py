@@ -3,6 +3,7 @@
 import json,sys,os,subprocess,hashlib
 from xml.sax.saxutils import escape
 sys.path.insert(0,os.path.dirname(__file__)); import render
+from PIL import ImageFile; ImageFile.LOAD_TRUNCATED_IMAGES=True   # у частини фото на сайті бракує останніх байтів
 ROOT=os.path.join(os.path.dirname(__file__),'..'); OUT=os.path.join(ROOT,'docs'); CACHE=os.path.join(ROOT,'.cache')
 base=sys.argv[1].rstrip('/')
 os.makedirs(OUT+'/img',exist_ok=True); os.makedirs(CACHE,exist_ok=True)
@@ -14,7 +15,7 @@ keep={slug_of(i)+'.jpg' for i in items}
 for f in os.listdir(OUT+'/img'):
     if f not in keep: os.remove(os.path.join(OUT,'img',f))
 def extra(it):
-    f=[('item_group_id',it.get('group')),('size',it.get('size')),('color',it.get('color'))]
+    f=[('item_group_id',it.get('group')),('size',it.get('size')),('color',it.get('color')),('custom_label_0',it.get('label'))]
     return ''.join(f'\n   <g:{k}>{escape(v)}</g:{k}>' for k,v in f if v)
 def job(a):
     it,slug,raw,dst=a
