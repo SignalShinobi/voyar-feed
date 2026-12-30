@@ -7,7 +7,7 @@ import os
 A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
 OSW=os.path.join(A,'Oswald.ttf'); IF=A+'/'
 BANKS_MIN_PRICE=int(os.environ.get('BANKS_MIN_PRICE','1000'))  # нижче цієї ціни наліпки банків не показуємо
-BANKS=os.environ.get('BANKS','abank,pumb,mono').split(',')  # наліпки банків (є ще otp)
+BANKS=os.environ.get('BANKS','abank,mono').split(',')  # наліпки банків (є ще pumb, otp)
 def osw(s,w='Bold'):
     f=ImageFont.truetype(OSW,s); f.set_variation_by_name(w); return f
 def inter(s,n='Inter-Bold.otf'): return ImageFont.truetype(IF+n,s)

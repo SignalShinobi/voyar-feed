@@ -48,7 +48,7 @@ for it in items:
    <g:title>{escape(it['name'].strip())}</g:title>
    <g:description>{escape(it['desc'] or it['name'])}</g:description>
    <g:link>{escape(it['url'])}</g:link>
-   <g:image_link>{base}/img/{slug}.jpg</g:image_link>
+   <g:image_link>{base}/img/{slug}.jpg?v={VER}</g:image_link>
    <g:additional_image_link>{escape(it['img'])}</g:additional_image_link>
    <g:brand>{escape(it['brand'])}</g:brand>
    <g:condition>new</g:condition>
